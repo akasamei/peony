@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Peony Pavilion</title>
+    
+    <!-- p5.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #000000;
+            color: #e5dcd4;
+            overflow-x: hidden;
+            font-family: "Times New Roman", serif;
+        }
+
+        /* First screen: p5.js artwork */
+
+      .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: black;
+}
+
+#sketch-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+#sketch-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0;
+    padding: 0;
+}
+
+        /* Feather the artwork into black */
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 25vh;
+
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                #000000
+            );
+
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Scroll indicator */
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            font-size: 11px;
+            letter-spacing: 5px;
+            color: #b9a7a7;
+            text-decoration: none;
+
+            z-index: 3;
+            transition: color 0.3s;
+        }
+
+        .scroll-indicator:hover {
+            color: #920000;
+        }
+
+        /* Second screen: Peony title */
+
+        .title-section {
+            min-height: 100vh;
+            width: 100%;
+            padding: 40px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            background-color: black;
+            text-align: center;
+        }
+
+        .title-section h1 {
+            font-size: clamp(70px, 18vw, 280px);
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            line-height: 1;
+            color: #e5dcd4;
+        }
+
+        .chinese-title {
+            font-size: 25px;
+            letter-spacing: 15px;
+            color: #920000;
+            margin-top: 30px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #777777;
+            margin-top: 45px;
+        }
+
+        /* Scroll reveal animation */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+
+            transition:
+                opacity 1.8s ease,
+                transform 1.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+    </style>
+
+    <!-- External CSS for reading sections -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SCREEN 1: Animated Artwork -->
+
+    <section class="hero">
+
+        <div id="sketch-container"></div>
+
+        <a href="#peony" class="scroll-indicator">
+            SCROLL
+        </a>
+
+    </section>
+
+
+    <!-- SCREEN 2: Main Title -->
+
+    <section class="title-section" id="peony">
+
+        <div class="reveal">
+
+            <h1>PEONY</h1>
+
+            <div class="chinese-title">
+                游园惊梦
+            </div>
+
+            <div class="subtitle">
+                Between Dream and Reality
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- SECTION 01: DREAM -->
+
+<section class="reading-section">
+
+    <div class="reading-content reveal">
+
+        <div class="chapter-number">01 — DREAM</div>
+
+        <div class="chapter-chinese">梦</div>
+
+        <h2>The Peony Pavilion</h2>
+
+        <div class="chapter-author">
+            汤显祖 · Tang Xianzu
+        </div>
+
+        <div class="chapter-line"></div>
+
+        <p>
+            In Tang Xianzu’s <i>The Peony Pavilion</i> (《牡丹亭》),
+            I was drawn to how Du Liniang’s dream allows her to
+            discover what she wants for herself. She meets Liu
+            Mengmei in the dream, but even after she wakes up,
+            her feelings for him are strong enough to change
+            the course of her life. The reading “Peony Pavilion
+            and the Cult of Love” helped me understand this
+            through <i>qing</i>, or deep feeling and passion.
+            It also made me think about why the garden matters.
+            Du Liniang has spent much of her life following
+            other people’s expectations, and the dream gives
+            her a space to experience a desire of her own.
+            I came away wondering what makes a feeling real.
+            For Du Liniang, the fact that her love begins in a
+            dream seems less important than what it makes her
+            do when she wakes up.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION 02: MEMORY -->
+
+<section class="reading-section memory-section">
+
+    <div class="reading-content reveal">
+
+        <div class="chapter-number">02 — MEMORY</div>
+
+        <div class="chapter-chinese">忆</div>
+
+        <h2>Wandering in the Garden,<br>Waking from a Dream</h2>
+
+        <div class="chapter-author">
+            白先勇 · Bai Xianyong
+        </div>
+
+        <div class="chapter-line"></div>
+
+        <p>
+            In Bai Xianyong’s <i>Youyuan Jingmeng</i> (《游园惊梦》),
+            I was most struck by the moment when Madam Qian
+            is supposed to sing “Interrupted Dream” but says
+            she has lost her voice. Hearing Madam Lai sing
+            “Wandering in the Garden” at a banquet in Taipei
+            brings back memories of her former lover in
+            Nanjing. The other guests are waiting for her to
+            perform, but for Madam Qian, the song has already
+            brought her back to a moment she can barely speak
+            about. Reading the two plays together made me see
+            how the same Kunqu scene can express two different
+            kinds of longing. Du Liniang’s dream lets her
+            imagine a life she has yet to live, while Madam
+            Qian briefly relives a part of her life that she
+            can no longer return to.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION 03: CONNECTION -->
+
+<section class="reading-section connection-section">
+
+    <div class="reading-content reveal">
+
+        <div class="chapter-number">03 — BETWEEN</div>
+
+        <div class="chapter-chinese">之间</div>
+
+        <h2>Between Dream and Reality</h2>
+
+        <div class="chapter-author">
+            Two Women · Two Dreams · Two Directions of Time
+        </div>
+
+        <div class="chapter-line"></div>
+
+        <p>
+            The two readings are connected through the Kunqu
+            scene “Wandering in the Garden.” In Tang Xianzu’s
+            <i>The Peony Pavilion</i>, Du Liniang’s visit to the
+            garden leads to a dream where she falls in love
+            with Liu Mengmei. In Bai Xianyong’s
+            <i>Youyuan Jingmeng</i>, hearing that same scene
+            sung at a banquet brings Madam Qian back to
+            memories of her former lover. What I find
+            interesting is that love moves through time in
+            opposite directions in the two plays. Du Liniang’s
+            dream shows her a possible future, and she
+            eventually reunites with Liu Mengmei. Madam Qian’s
+            memories bring her back to a past that feels so
+            vivid it interrupts the present, yet she cannot
+            return to it. For me, both plays ask what makes
+            an experience real. Du Liniang’s dream and Madam
+            Qian’s memories matter because the feelings they
+            bring up still shape what each woman can do in
+            the present.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ENDING -->
+
+<section class="ending-section">
+
+    <div class="reveal">
+
+        <div class="ending-chinese">情</div>
+
+        <h2>What makes a feeling real?</h2>
+
+        <a href="#" class="return-link">
+            RETURN TO THE BEGINNING
+        </a>
+
+    </div>
+
+</section>
+
+
+    <!-- Your existing p5.js artwork -->
+
+    <script src="sketch.js"></script>
+
+
+    <!-- Scroll reveal animation -->
+
+    <script>
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            },
+            {
+                threshold: 0.2
+            }
+        );
+
+        document.querySelectorAll(".reveal").forEach(element => {
+            observer.observe(element);
+        });
+
+    </script>
+
+</body>
+</html>
